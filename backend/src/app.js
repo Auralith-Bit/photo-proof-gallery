@@ -10,25 +10,25 @@ import analyticsRoutes from "./routes/analytics.route.js";
 
 const app = express();
 
-const allowedOrigins = [
+const staticOrigins = [
+  "https://photo-proof-gallery.vercel.app",
   "http://localhost:5173",
   "http://127.0.0.1:5173",
   "http://localhost:3000",
   "http://localhost:5000",
 ];
+const configuredOrigins = (process.env.FRONTEND_URL || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+const allowedOrigins = [...new Set([...staticOrigins, ...configuredOrigins])];
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (
-        !origin ||
-        allowedOrigins.includes(origin) ||
-        origin.startsWith("http://localhost:") ||
-        origin.startsWith("http://127.0.0.1:")
-      ) {
-        return callback(null, true);
-      }
-      return callback(null, true);
+      // Requests without an Origin header are typically server-to-server or health checks.
+      if (!origin) return callback(null, true);
+      return callback(null, allowedOrigins.includes(origin));
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
