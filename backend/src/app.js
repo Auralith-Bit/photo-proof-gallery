@@ -7,6 +7,7 @@ import clientRoutes from "./routes/client.route.js";
 import clientAccessRoutes from "./routes/client-access.route.js";
 import settingsRoutes from "./routes/settings.route.js";
 import analyticsRoutes from "./routes/analytics.route.js";
+import connectDB from "./config/db.js";
 
 const app = express();
 
@@ -38,6 +39,19 @@ app.use(
 
 app.use(express.json());
 app.use(cookieParser());
+
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("Database unavailable for request.", error);
+    res.status(503).json({
+      success: false,
+      message: "Database unavailable. Please try again shortly.",
+    });
+  }
+});
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({
