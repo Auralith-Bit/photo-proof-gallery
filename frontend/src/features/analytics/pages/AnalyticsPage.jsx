@@ -10,7 +10,7 @@ import Card from "../../../components/ui/Card";
 import MetricCard from "../../../components/ui/MetricCard";
 import Skeleton from "../../../components/ui/Skeleton";
 import ErrorState from "../../../components/ui/ErrorState";
-import InlineAlert from "../../../components/ui/InlineAlert";
+import InlineAlert from "../../../components/ui/InLineAlert";
 import AnalyticsFilterBar from "../../../components/analytics/AnalyticsFilterBar";
 import ChartCard from "../../../components/analytics/ChartCard";
 import AlbumsCreatedChart from "../../../components/analytics/AlbumsCreatedChart";

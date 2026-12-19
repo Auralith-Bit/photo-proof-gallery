@@ -6,7 +6,7 @@ import Select from "../../../components/ui/Select";
 import Skeleton from "../../../components/ui/Skeleton";
 import EmptyState from "../../../components/ui/EmptyState";
 import ErrorState from "../../../components/ui/ErrorState";
-import InlineAlert from "../../../components/ui/InlineAlert";
+import InlineAlert from "../../../components/ui/InLineAlert";
 import UploadDropzone from "../../../components/album/UploadDropzone";
 import UploadQueue from "../../../components/uploads/UploadQueue";
 import { useAlbums } from "../../../hooks/useAlbums";

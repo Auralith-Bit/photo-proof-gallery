@@ -19,7 +19,7 @@ import Button from "../ui/Button";
 import Input from "../ui/Input";
 import Dialog from "../ui/Dialog";
 import ConfirmDialog from "../ui/ConfirmDialog";
-import InlineAlert from "../ui/InlineAlert";
+import InlineAlert from "../ui/InLineAlert";
 import Skeleton from "../ui/Skeleton";
 import ClientFormFields from "../client/ClientFormFields";
 import { useClients, useClient, useCreateClient } from "../../hooks/useClients";

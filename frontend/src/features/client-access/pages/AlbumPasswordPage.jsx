@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Aperture, CloudOff, Eye, ImageOff, Lock, ShieldOff, Unlink } from "lucide-react";
 import PasswordInput from "../../../components/ui/PasswordInput";
 import Button from "../../../components/ui/Button";
-import InlineAlert from "../../../components/ui/InlineAlert";
+import InlineAlert from "../../../components/ui/InLineAlert";
 import Skeleton from "../../../components/ui/Skeleton";
 import { useResolveAlbum } from "../../../hooks/useClientAccess";
 import { verifyAlbumAccess } from "../../../services/client-access.service";

@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import AuthLayout from "../../../app/layouts/AuthLayout";
 import Input from "../../../components/ui/Input";
 import Button from "../../../components/ui/Button";
-import InlineAlert from "../../../components/ui/InlineAlert";
+import InlineAlert from "../../../components/ui/InLineAlert";
 import { requestPasswordReset } from "../../../services/auth.service";
 
 const emailField = z

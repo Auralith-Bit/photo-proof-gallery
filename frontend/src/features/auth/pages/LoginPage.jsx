@@ -8,7 +8,7 @@ import AuthLayout from "../../../app/layouts/AuthLayout";
 import Input from "../../../components/ui/Input";
 import PasswordInput from "../../../components/ui/PasswordInput";
 import Button from "../../../components/ui/Button";
-import InlineAlert from "../../../components/ui/InlineAlert";
+import InlineAlert from "../../../components/ui/InLineAlert";
 import { login } from "../../../services/auth.service";
 import { useAuth } from "../../../hooks/useAuth";
 

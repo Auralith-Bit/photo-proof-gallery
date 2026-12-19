@@ -17,7 +17,7 @@ import Switch from "../ui/Switch";
 import Dialog from "../ui/Dialog";
 import ConfirmDialog from "../ui/ConfirmDialog";
 import PasswordInput from "../ui/PasswordInput";
-import InlineAlert from "../ui/InlineAlert";
+import InlineAlert from "../ui/InLineAlert";
 import Skeleton from "../ui/Skeleton";
 import {
   useSetAccessEnabled,
