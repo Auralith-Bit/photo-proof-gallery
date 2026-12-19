@@ -1,9 +1,10 @@
 import express from "express";
-import rateLimit from "express-rate-limit";
+import rateLimit, { ipKeyGenerator } from "express-rate-limit";
 import authController from "../controllers/auth.controller.js";
 import authMiddleware from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
+const clientIpKey = (req) => ipKeyGenerator(req.ip || req.socket.remoteAddress);
 
 // Priority 5 — Rate limiting on auth routes to prevent brute-force attacks.
 // Login: 10 attempts per 15 minutes per IP
@@ -12,6 +13,7 @@ const loginLimiter = rateLimit({
   max: 10,
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: clientIpKey,
   message: { success: false, message: "Too many login attempts. Please try again in 15 minutes." },
 });
 
@@ -21,6 +23,7 @@ const registerLimiter = rateLimit({
   max: 5,
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: clientIpKey,
   message: { success: false, message: "Too many accounts created from this IP. Please try again later." },
 });
 
@@ -30,6 +33,7 @@ const forgotPasswordLimiter = rateLimit({
   max: 30,
   standardHeaders: true,
   legacyHeaders: false,
+  keyGenerator: clientIpKey,
   message: { success: false, message: "Too many password reset requests. Please try again in 15 minutes." },
 });
 

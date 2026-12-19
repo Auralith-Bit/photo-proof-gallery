@@ -1,6 +1,8 @@
 import { clearSession } from "./authSession";
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api";
+// Use the frontend origin so session cookies stay first-party. Vite proxies
+// /api locally, and Vercel rewrites /api to the backend in production.
+const API_BASE = "/api";
 
 // Endpoints where a 401 is an expected, recoverable outcome (bad credentials,
 // reset flows) — never trigger a global session purge for these.

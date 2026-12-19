@@ -10,6 +10,7 @@ import analyticsRoutes from "./routes/analytics.route.js";
 import connectDB from "./config/db.js";
 
 const app = express();
+app.set("trust proxy", 1);
 
 const staticOrigins = [
   "https://photo-proof-gallery.vercel.app",
